@@ -6,6 +6,7 @@
 // @version         1.3.7
 // @author          ReDrag (original), FRe1ze (enhancements)
 // @author:ru       ReDrag (оригинал), FRe1ze (доработки)
+// @homepage        https://github.com/ggcmrfreeze/windows-animations-plus
 // @donateUrl       https://www.donationalerts.com/r/ggcmrfreeze
 // @include         *
 // @exclude         TextInputHost.exe
