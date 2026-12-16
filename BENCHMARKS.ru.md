@@ -1,8 +1,8 @@
 # Замеры производительности рендерера
 
-[EN](BENCHMARKS.md) · **RU** · [README на русском](README.ru.md)
+[EN](BENCHMARKS.md) · **RU** · [README на русском](README.md)
 
-ReDrag сравнил CPU-рендерер версии 1.2.0 оригинального Windows Animations с оптимизированным CPU и прогретым GPU из тестовых сборок 1.3.0. Сводные цифры приведены в [русском README](README.ru.md). Это сравнение использовалось при выборе правил гибридного рендеринга в версии 1.3.1.
+ReDrag сравнил CPU-рендерер версии 1.2.0 оригинального Windows Animations с оптимизированным CPU и прогретым GPU из тестовых сборок 1.3.0. Сводные цифры приведены в [оригинальном отчёте](https://github.com/redrag2105/windhawk-windows-animations-preview/blob/windows-animations-v1.3.0/windows-animations-1.3.0-benchmarks.md#summary). Это сравнение использовалось при выборе правил гибридного рендеринга в версии 1.3.1.
 
 ## Тестовая система
 

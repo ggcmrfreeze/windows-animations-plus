@@ -1,8 +1,8 @@
 # Renderer benchmarks
 
-**EN** · [RU](BENCHMARKS.ru.md) · [README](README.md)
+**EN** · [RU](BENCHMARKS.ru.md) · [English README](README.en.md)
 
-ReDrag measured the original Windows Animations CPU renderer from 1.2.0 against optimized CPU and warmed GPU development builds of 1.3.0. See the [README summary](README.md#benchmark-snapshot) for the aggregate results. The historical comparison informed the hybrid policy in 1.3.1.
+ReDrag measured the original Windows Animations CPU renderer from 1.2.0 against optimized CPU and warmed GPU development builds of 1.3.0. See the [upstream summary](https://github.com/redrag2105/windhawk-windows-animations-preview/blob/windows-animations-v1.3.0/windows-animations-1.3.0-benchmarks.md#summary) for the aggregate results. The historical comparison informed the hybrid policy in 1.3.1.
 
 ## Test setup
 

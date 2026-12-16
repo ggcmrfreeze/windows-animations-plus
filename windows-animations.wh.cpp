@@ -25,6 +25,9 @@
 // @compilerOptions -ladvapi32 -ld3d11 -ldcomp -ldwmapi -ldxgi -lgdi32 -lole32 -loleaut32 -lshell32 -luuid -luser32
 // ==/WindhawkMod==
 
+// Classic Genie is based on Abdullah Masood’s macOS Minimize Animation mod.
+// https://windhawk.net/mods/macos-minimize-animation
+
 // The explicit process exclusions above are pre-injection fast paths for
 // unsupported window hosts and known interactive-session helpers. The runtime
 // session/command-line checks below cover generic helper roles, but they run
@@ -34,7 +37,7 @@
 /*
 # Windows Animations Plus
 
-Based on [Windows Animations](https://windhawk.net/mods/windows-animations) by ReDrag. FRe1ze added taskbar, adaptive and tray target modes for Genie and Windows 10, refined target positioning on additional monitors and localized mod settings into Russian.
+Windows Animations Plus builds on [Windows Animations](https://windhawk.net/mods/windows-animations), the original mod by ReDrag. FRe1ze maintains this fork and contributed selectable targets for Genie and Windows 10, taskbar positioning fixes and Russian settings.
 
 ## Minimize and restore target
 
@@ -46,7 +49,7 @@ For **Genie** and **Windows 10**, open **Minimize, restore, and launch → Minim
 | Adaptive | Tries the taskbar button first, then a matching visible tray icon. |
 | Prefer tray icon | Tries a matching visible tray icon first, then the taskbar button. |
 
-If no eligible target is found, the animation uses a fallback position on the taskbar. The application decides when to hide its window to the tray. To animate that action, use **Close → Animate windows hidden to the tray**.
+On a classic taskbar, the mod searches the application button list. Tray icon targeting uses the Windows 11 notification area. If no eligible target is found, the animation uses a fallback position on the taskbar. The application decides when to hide its window to the tray. To animate that action, use **Close → Animate windows hidden to the tray**.
 
 > ## ⚠️ **`PLEASE READ THESE NOTES:`**
 > * **Packaged & System Apps:** Some protected or system-hosted windows, such as parts of Settings, Microsoft Store, and Windows shell surfaces, will not be animated because they bypass the mod's interception and use native Windows transitions instead.
@@ -55,57 +58,8 @@ If no eligible target is found, the animation uses a fallback position on the ta
 > * **Excel:** Close animations use an unobscured screen snapshot, never `PrintWindow`. If the workbook window can't be captured safely, its close uses the native transition instead. When another workbook window remains open, Excel can finish closing while the captured image continues animating.
 
 ---
-&nbsp;
+## Hybrid Renderer
 
-# 🏞️ Animation Gallery
-
-### `Close Effects - 6 Styles`
-
-| Animation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Preview |
-| --- | --- |
-| **Square Shatter** | ![Square Shatter](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/a7e46c466c7b88552d5d92cad113b652fbd3f10e/shatter_close.gif) |
-| **Thanos Snap** | ![Thanos Snap](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/0e0508083d6c3108b2b3da8c5f0140f01cd21e37/close_preview.gif) |
-| **Perlin Dissolve** | ![Perlin Dissolve](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/a7e46c466c7b88552d5d92cad113b652fbd3f10e/perlin_close.gif) |
-| **Cyber Glitch** | ![Cyber Glitch](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/cyber_glitch.gif) |
-| **Retro TV Off** | ![Retro TV Off](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/tv_retro.gif) |
-| **Pixel Melt** | ![Pixel Melt](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/pixel_melt.gif) |
-
----
-
-### `Minimize, Restore and Launch - 8 Styles`
-
-| Animation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Preview |
-| --- | --- |
-| **Genie** | ![Genie](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/a7e46c466c7b88552d5d92cad113b652fbd3f10e/genie_preview.gif) |
-| **Windows 10** | *Preview coming soon* |
-| **Ink Splash** | ![Ink Splash](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/ff3a17e818f2d08e43ee4f79059b4ccb3c663cb0/ink_splash.gif) |
-| **Scorch** | ![Scorch](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/scorch.gif) |
-| **Splinter** | ![Splinter](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/splinter.gif) |
-| **Mirage** | ![Mirage](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/mirage.gif) |
-| **Stipple** | ![Stipple](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/stipple.gif) |
-| **Swell** | ![Swell](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/b96dea88ab53f4b781e472d3683f645f4e368f8e/swell.gif) |
-
----
-
-### `Alt+Tab Switch`
-
-| View&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Preview |
-| --- | --- |
-| Before | ![Alt+Tab before](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/ba4e9efd647c954eb619ec2181d5435a80af7b15/switch_before.gif) |
-| After | ![Alt+Tab with Windows Animations](https://raw.githubusercontent.com/redrag2105/windhawk-windows-animations-preview/ba4e9efd647c954eb619ec2181d5435a80af7b15/switch_after.gif) |
-
-Compatible Simple Window Switcher builds also trigger this effect for confirmed
-keyboard and touchpad selections. Both mods must support selection notifications;
-cancelling the switcher does not trigger an animation.
-Minimized selections use the restore animation instead of a second switch
-effect. Compatible builds hand restoration to the target window's UI thread;
-unsupported targets retain the switcher's native restore path.
-
----
-
-&nbsp;
-
-# ⚡ Hybrid Renderer  
 The GPU toggles allow acceleration where it measured well; they do not force
 every effect onto the GPU. Turning a toggle off forces its entire animation
 group to use the CPU.
@@ -117,7 +71,6 @@ group to use the CPU.
 | Animated launch | D3D11 + DirectComposition when warm and compatible; otherwise CPU | Reuses the restore path without making a cold GPU startup block the first window. |
 | Close: Thanos or Perlin, 1 px blocks, at least 1.5 million source pixels | D3D11 + layered window | Dense particle work can outweigh the fixed synchronization cost. |
 | Other close workloads | CPU layered window | Faster for ordinary windows, larger blocks, and the other four close effects. |
-| Alt+Tab switch | Native DWM thumbnail | Independent of both GPU settings. |
 
 A full-GPU prototype was tested before this hybrid design was chosen. Restores
 benefited strongly, but ordinary minimizes and closes became slower because
@@ -125,29 +78,9 @@ their GPU output still had to synchronize with a layered window. A
 DirectComposition minimize prototype removed that cost, but Windows' final
 native taskbar handoff could intermittently flicker, so it was not shipped.
 
-### Benchmark snapshot
+## More Information
 
-Lower frame cost is better. Values in parentheses are speedups over version
-1.2.0. Each value is the geometric mean of per-effect median frame cost, with
-10 measured animations per effect after two warm-up runs.
-
-| Workload | 1.2.0 CPU | Optimized CPU | Forced-GPU prototype | Frame coverage 1.2/CPU/GPU |
-| --- | ---: | ---: | ---: | ---: |
-| Taskbar minimize, 8 effects | 1.29 ms | 1.30 ms (0.99x) | 3.71 ms (0.35x) | 100%/100%/100% |
-| Taskbar restore, 8 effects | 1.35 ms | 1.39 ms (0.97x) | 0.45 ms (3.02x) | 100%/100%/100% |
-| Normal close, 5 px, 6 effects | 1.97 ms | 1.95 ms (1.01x) | 4.78 ms (0.41x) | 100%/100%/100% |
-| Full-screen dense close, 1 px, 3 effects | 16.28 ms | 9.97 ms (1.63x) | 9.19 ms (1.77x) | 29%/60%/57% |
-
-[Read the full benchmark methodology and per-effect results](https://github.com/redrag2105/windhawk-windows-animations-preview/blob/windows-animations-v1.3.0/windows-animations-1.3.0-benchmarks.md).
-
----
-
-&nbsp;
-
-# ℹ️ More Information
-
-## 📝 Credits
-Special thanks to [@Abdullah Masood](https://github.com/Abdullah-Masood-05) for the Classic Genie animation from his [macOS Minimize Animation](https://windhawk.net/mods/macos-minimize-animation) mod.
+ReDrag wrote the original Windows Animations mod on which this project is based. [ReDrag](https://github.com/redrag2105)
 
 ## Support
 
@@ -4340,6 +4273,25 @@ static int GetDockTargetPriority(DockTargetMode mode, DockTargetKind kind) {
     return 0;
 }
 
+static BOOL CALLBACK FindVisibleClassicTaskList(HWND hWnd, LPARAM lParam) {
+    WCHAR className[32]{};
+    if (IsWindowVisible(hWnd) &&
+        GetClassNameW(hWnd, className, ARRAYSIZE(className)) &&
+        wcscmp(className, L"MSTaskListWClass") == 0) {
+        *reinterpret_cast<HWND*>(lParam) = hWnd;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static bool TrayNameStartsWithAppName(std::wstring_view name,
+                                     std::wstring_view appName) {
+    if (appName.empty() || !name.starts_with(appName)) return false;
+    if (name.size() == appName.size()) return true;
+    const wchar_t next = name[appName.size()];
+    return iswspace(next) || (iswpunct(next) && next != L'_');
+}
+
 DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
     UiaTask* t = (UiaTask*)lpParam;
     UiaPending* pending = t->pending;
@@ -4372,10 +4324,30 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
             if (hTray) {
                 const TaskbarCoordinateTransform taskbarTransform =
                     BuildTaskbarCoordinateTransform(t->hWndApp, hTray);
-                IUIAutomationElement* pTrayElement = nullptr;
-                if (SUCCEEDED(pAutomation->ElementFromHandle(hTray, &pTrayElement)) && pTrayElement) {
+                HWND classicTaskList = nullptr;
+                EnumChildWindows(hTray, FindVisibleClassicTaskList,
+                                 reinterpret_cast<LPARAM>(&classicTaskList));
+                RECT classicBounds{};
+                RECT visibleClassicBounds{};
+                // Confine classic candidates to the application button list so
+                // notification-area buttons cannot be treated as taskbar buttons.
+                ComPtr<IUIAutomationElement> searchRoot;
+                const bool useClassicTaskList =
+                    taskbarTransform.valid && classicTaskList &&
+                    GetWindowRectInDpiContext(
+                        classicTaskList, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+                        &classicBounds) &&
+                    IntersectRect(&visibleClassicBounds, &classicBounds,
+                                  &taskbarTransform.physical) &&
+                    SUCCEEDED(pAutomation->ElementFromHandle(classicTaskList, &searchRoot)) &&
+                    searchRoot;
+                if (!useClassicTaskList) {
+                    searchRoot.Reset();
+                    pAutomation->ElementFromHandle(hTray, &searchRoot);
+                }
+                if (searchRoot) {
                     if (g_unloading.load(std::memory_order_relaxed)) {
-                        pTrayElement->Release();
+                        searchRoot.Reset();
                         pAutomation->Release();
                         if (coInit) CoUninitialize();
                         return 0;
@@ -4389,7 +4361,7 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
                     pAutomation->CreatePropertyCondition(UIA_ControlTypePropertyId, varList, &pListItemCond);
                     if (pButtonCond && pListItemCond) pAutomation->CreateOrCondition(pButtonCond, pListItemCond, &pOrCond);
                     ComPtr<IUIAutomationCondition> trayOrButtonCondition;
-                    if (pOrCond && t->targetMode != DockTargetMode::Taskbar) {
+                    if (pOrCond && !useClassicTaskList && t->targetMode != DockTargetMode::Taskbar) {
                         VARIANT trayId{};
                         trayId.vt = VT_BSTR;
                         trayId.bstrVal = SysAllocString(L"NotifyItemIcon");
@@ -4407,7 +4379,7 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
                         trayOrButtonCondition ? trayOrButtonCondition.Get() : pOrCond;
                     IUIAutomationElementArray* pArray = nullptr;
                     if (candidateCondition &&
-                        SUCCEEDED(pTrayElement->FindAll(TreeScope_Descendants, candidateCondition, &pArray)) &&
+                        SUCCEEDED(searchRoot->FindAll(TreeScope_Descendants, candidateCondition, &pArray)) &&
                         pArray) {
                         int length = 0;
                         pArray->get_Length(&length);
@@ -4447,16 +4419,18 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
                                             score += 50;
                                         }
                                         if (score >= AnimConstants::UiaMinAcceptScore) {
-                                            const auto kind = GetDockTargetKind(pItem);
+                                            const auto kind = useClassicTaskList
+                                                ? DockTargetKind::TaskbarButton
+                                                : GetDockTargetKind(pItem);
                                             const int priority = GetDockTargetPriority(t->targetMode, kind);
-                                            // Tray tooltip names can match loosely related window titles.
-                                            // Prefer an exact app identity for notification icons.
+                                            // Accept status text only after a matching app-name prefix.
                                             const bool matchesTrayApp =
-                                                uiaNameLower == t->procNameLower ||
-                                                uiaNameLower == t->procHintLower ||
+                                                kind != DockTargetKind::TrayIcon ||
+                                                TrayNameStartsWithAppName(uiaNameLower, t->procNameLower) ||
+                                                TrayNameStartsWithAppName(uiaNameLower, t->procHintLower) ||
                                                 uiaNameLower == t->titleLower;
                                             if (priority > 0 &&
-                                                (kind != DockTargetKind::TrayIcon || matchesTrayApp) &&
+                                                matchesTrayApp &&
                                                 (priority > bestPriority ||
                                                  (priority == bestPriority && score > bestScore))) {
                                                 RECT bounds{};
@@ -4466,7 +4440,9 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
                                                     !offscreen &&
                                                     SUCCEEDED(pItem->get_CurrentBoundingRectangle(&bounds)) &&
                                                     IntersectRect(&visibleBounds, &bounds,
-                                                                  &taskbarTransform.physical) &&
+                                                                  useClassicTaskList
+                                                                      ? &visibleClassicBounds
+                                                                      : &taskbarTransform.physical) &&
                                                     MapPhysicalTaskbarRectToAnimationSpace(
                                                         taskbarTransform, &visibleBounds)) {
                                                     bestPriority = priority;
@@ -4491,7 +4467,6 @@ DWORD WINAPI UiaWorkerThread(LPVOID lpParam) {
                     if (pButtonCond) pButtonCond->Release();
                     if (pListItemCond) pListItemCond->Release();
                     if (pOrCond) pOrCond->Release();
-                    pTrayElement->Release();
                 }
             }
             pAutomation->Release();
@@ -4691,6 +4666,7 @@ POINT GetTaskbarButtonPositionAsync(
 
     {
         std::lock_guard<std::mutex> lock(g_StateMutex);
+        // The soft fallback may refer to a tray icon from the previous mode.
         if (targetMode != g_dockTargetMode) return fallbackPosition;
         generation = ++g_NextTaskbarDockLookupGeneration;
         if (!generation) generation = ++g_NextTaskbarDockLookupGeneration;
